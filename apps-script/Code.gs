@@ -1,4 +1,7 @@
 const SHEET_NAME = 'Участники';
+// ID таблицы (из её адреса: docs.google.com/spreadsheets/d/<ID>/edit). Нужен, если скрипт создан
+// отдельно от таблицы; если скрипт открыт через «Расширения → Apps Script», можно оставить пустым.
+const SPREADSHEET_ID = '';
 // Окно регистрации. Переопределяется свойствами скрипта OPEN / CLOSE (ISO, например 2026-12-15T00:00:00+06:00).
 const DEFAULT_OPEN = '2026-12-15T00:00:00+06:00';
 const DEFAULT_CLOSE = '2027-01-06T23:59:59+06:00';
@@ -59,7 +62,7 @@ function doPost(e) {
 }
 
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
@@ -85,4 +88,16 @@ function safe(v) {
 
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Запустить один раз из редактора: создаёт лист «Участники» и включает тестовый режим
+// (заявки принимаются вне окна регистрации). Этот же запуск выдаёт скрипту разрешения.
+function startTestMode() {
+  getSheet();
+  PropertiesService.getScriptProperties().setProperty('IGNORE_WINDOW', 'true');
+}
+
+// Запустить после теста: заявки снова принимаются только в окне регистрации.
+function endTestMode() {
+  PropertiesService.getScriptProperties().deleteProperty('IGNORE_WINDOW');
 }
