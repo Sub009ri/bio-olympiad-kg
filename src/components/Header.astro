@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../lib/url';
+import { withBase, pagePath } from '../lib/url';
 import { t, langs, htmlLang, type Lang } from '../i18n';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
@@ -23,7 +23,7 @@ const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
         {langs.map((l) => (
           <a
             class:list={['lang', { active: l === lang }]}
-            href={withBase(`/${l}/${path}`)}
+            href={withBase(pagePath(l, path))}
             hreflang={htmlLang(l)}
             lang={htmlLang(l)}
             aria-current={l === lang ? 'true' : undefined}
@@ -31,7 +31,7 @@ const anchor = (id: string) => (path === '' ? `#${id}` : `${base}#${id}`);
           >{l.toUpperCase()}</a>
         ))}
       </div>
-      <a class="btn btn-gold btn-sm" href={`${base}register`}>{d.nav.register}</a>
+      <a class="btn btn-gold btn-sm" href={withBase(pagePath(lang, 'register'))}>{d.nav.register}</a>
     </nav>
   </div>
 </header>

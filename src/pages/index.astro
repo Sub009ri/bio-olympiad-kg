@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import { absoluteUrl } from '../lib/seo';
 const target = withBase('/ru/');
 ---
 <!doctype html>
@@ -7,7 +8,7 @@ const target = withBase('/ru/');
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
+    <link rel="canonical" href={absoluteUrl('/ru/')} />
     <title>Всекыргызстанская олимпиада по биологии</title>
   </head>
   <body><a href={target}>Перейти на сайт</a></body>

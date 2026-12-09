@@ -1,5 +1,6 @@
 ---
-import { withBase } from '../lib/url';
+import { withBase, pagePath } from '../lib/url';
+import { absoluteUrl } from '../lib/seo';
 import { BUILD_ID } from '../lib/build';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -9,6 +10,8 @@ interface Props { lang: Lang; path: string; title?: string }
 const { lang, path, title } = Astro.props;
 const d = t(lang);
 const fullTitle = title ? `${title} — ${d.meta.siteName}` : d.meta.siteName;
+const canonical = absoluteUrl(pagePath(lang, path));
+const ogLocale = { ru: 'ru_RU', kg: 'ky_KG', en: 'en_US' }[lang];
 ---
 <!doctype html>
 <html lang={htmlLang(lang)}>
@@ -20,9 +23,19 @@ const fullTitle = title ? `${title} — ${d.meta.siteName}` : d.meta.siteName;
     <meta name="build-id" content={BUILD_ID} />
     <meta name="version-url" content={withBase('/version.json')} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" hreflang="ru" href={withBase(`/ru/${path}`)} />
-    <link rel="alternate" hreflang="ky" href={withBase(`/kg/${path}`)} />
-    <link rel="alternate" hreflang="en" href={withBase(`/en/${path}`)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ru" href={absoluteUrl(pagePath('ru', path))} />
+    <link rel="alternate" hreflang="ky" href={absoluteUrl(pagePath('kg', path))} />
+    <link rel="alternate" hreflang="en" href={absoluteUrl(pagePath('en', path))} />
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(pagePath('ru', path))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={d.meta.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={d.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={absoluteUrl('/logo.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />

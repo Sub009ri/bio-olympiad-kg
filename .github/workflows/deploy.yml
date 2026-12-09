@@ -31,9 +31,11 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
           PUBLIC_REG_FORCE_OPEN: ${{ vars.PUBLIC_REG_FORCE_OPEN }}
+          CANONICAL_SITE: ${{ vars.CANONICAL_SITE }}
       - run: npm run test:dist
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+          CANONICAL_SITE: ${{ vars.CANONICAL_SITE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

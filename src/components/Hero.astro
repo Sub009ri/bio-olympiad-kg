@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../lib/url';
+import { withBase, pagePath } from '../lib/url';
 import Tunduk from './Tunduk.astro';
 import schedule from '../data/schedule.json';
 import { t, type Lang } from '../i18n';
@@ -53,7 +53,7 @@ const bars = [-24, 0, 24].map((k) => ({ k, h: Math.sqrt(R * R - k * k).toFixed(2
       </div>
 
       <div class="actions">
-        <a class="btn btn-gold" href={withBase(`/${lang}/register`)} data-reg-cta data-before={d.hero.ctaBefore} data-closed={d.hero.ctaClosed}>{d.hero.cta}</a>
+        <a class="btn btn-gold" href={withBase(pagePath(lang, 'register'))} data-reg-cta data-before={d.hero.ctaBefore} data-closed={d.hero.ctaClosed}>{d.hero.cta}</a>
         <a class="btn" href="#schedule">{d.hero.more}</a>
       </div>
     </div>
